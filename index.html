@@ -189,6 +189,39 @@ header.open .mnav{display:flex}
 .obe{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .obe li{padding:13px 0 13px 22px;border-bottom:1px solid var(--line);font-size:15px;position:relative}
 .obe li::before{content:"";position:absolute;left:2px;top:22px;width:7px;height:7px;border-radius:50%;background:var(--sand)}
+.evs{margin-bottom:clamp(36px,5vw,56px)}
+.evs .k{font:italic 24px "Instrument Serif",serif;color:var(--grey);margin-bottom:12px}
+.tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:980px){.tickets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.tickets{grid-template-columns:minmax(0,1fr)}}
+.tk{display:grid;grid-template-columns:92px minmax(0,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;transition:transform .35s,box-shadow .35s}
+.tk:hover{transform:translateY(-3px);box-shadow:0 14px 30px -22px #0a090966}
+.tk .stub{position:relative;border-right:1.5px dashed #d9d5d2;padding:18px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.tk .stub::before,.tk .stub::after{content:"";position:absolute;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.tk .stub::before{top:-9px;clip-path:inset(50% 0 0 0)}
+.tk .stub::after{bottom:-9px;clip-path:inset(0 0 50% 0)}
+.tk .stub span{font-size:12.5px;color:var(--grey);letter-spacing:.02em}
+.tk .stub b{font:600 22px "Inter Tight",sans-serif;letter-spacing:-.02em}
+.tmain{padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.tmain h3{font-size:19px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+.tmain p{font-size:14px;color:var(--grey)}
+.tk.dark{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tk.dark .stub{border-right-color:#3a3737}
+.tk.dark .stub span,.tk.dark .rt,.tk.dark p{color:#bdb8b4}
+.glink{font-size:14.5px;color:var(--grey);border-bottom:1px solid var(--line);padding-block:6px}
+.glink:hover{color:var(--ink);border-color:var(--ink)}
+.pjs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pj{border:1px solid var(--line);border-radius:18px;padding:22px;background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .3s,transform .35s}
+.pj:hover{border-color:var(--ink);transform:translateY(-3px)}
+.pj h3{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+.pj p{font-size:14px;color:var(--grey)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font-size:12.5px;padding:4px 10px;border-radius:999px;background:var(--wash)}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.skills b{display:block;font:600 14px "Inter Tight",sans-serif;margin-bottom:4px}
+.skills span{font-size:14px;color:var(--grey)}
+@media(max-width:980px){.pjs{grid-template-columns:repeat(2,minmax(0,1fr))}.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pjs,.skills{grid-template-columns:minmax(0,1fr)}}
 .blocks{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
 .blk .k{font:italic 24px "Instrument Serif",serif;color:var(--grey);margin-bottom:12px}
 .tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -238,8 +271,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <nav class="links" aria-label="Main">
 <a href="#research">Research</a>
 <a href="#publications">Publications</a>
-<a href="#supervision">Supervision</a>
 <a href="#experience">Experience</a>
+<a href="#supervision">Supervision</a>
 <a href="#service">Service</a>
 <a href="#honours">Honours</a>
 <a href="#moments">Moments</a>
@@ -251,8 +284,8 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <a href="#about">About</a>
 <a href="#research">Research</a>
 <a href="#publications">Publications</a>
-<a href="#supervision">Supervision</a>
 <a href="#experience">Experience</a>
+<a href="#supervision">Supervision</a>
 <a href="#service">Service</a>
 <a href="#honours">Honours</a>
 <a href="#moments">Moments</a>
@@ -337,51 +370,6 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 </div>
 </section>
 
-<section id="supervision" style="padding-top:0">
-<div class="wrap">
-<div class="lbl rv"><h2><span>/</span>Supervision</h2></div>
-<div class="theses rv" id="sup"></div>
-</div>
-</section>
-
-<section id="moments" style="padding-top:0">
-<div class="wrap">
-<div class="lbl rv"><h2><span>/</span>Moments</h2></div>
-<div class="rail rv">
-<div class="gal" id="gal" tabindex="0" aria-label="Photo moments, scroll sideways">
-<figure class="ph p"><img src="wsn-2026.jpg" alt="Sadia Afrin at the National Science and Technology Complex, Dhaka, for the Women Scholars' Network workshop" width="800" height="1015" loading="lazy" style="object-position:50% 35%"><figcaption><b>Women Scholars' Network</b><span>Representing WUB, UGC HEAT Project, Nov 2026</span></figcaption></figure>
-<figure class="ph l"><img src="wsn-group.jpg" alt="Women academics from 40 universities at the Women Scholars' Network dissemination workshop" width="1280" height="853" loading="lazy" style="object-position:50% 45%"><figcaption><b>WSN workshop</b><span>40 women academics from 12 public and 28 private universities</span></figcaption></figure>
-<figure class="ph p"><img src="icca-2026.jpg" alt="Sadia Afrin at the ICCA 2026 conference backdrop, AIUB" width="800" height="940" loading="lazy" style="object-position:88% 55%"><figcaption><b>ICCA 2026</b><span>Reviewer, 4th Int. Conference on Computing Advancements</span></figcaption></figure>
-<figure class="ph l"><img src="ieee-speaker.jpg" alt="Sadia Afrin speaking at the IEEE AIUB Student Branch New Members Orientation" width="1500" height="1000" loading="lazy" style="object-position:62% 40%"><figcaption><b>Guest speaker</b><span>IEEE AIUB SB New Members Orientation, as an alumna</span></figcaption></figure>
-<figure class="ph l"><img src="wie-group.jpg" alt="Participants and organisers of SPAVe 6.0 on stage" width="1500" height="1000" loading="lazy" style="object-position:50% 50%"><figcaption><b>SPAVe 6.0</b><span>IEEE WIE, as Chairperson</span></figcaption></figure>
-<figure class="ph p"><img src="volunteer-farewell.jpg" alt="Sadia Afrin speaking at the AIUB Volunteer Unit farewell ceremony" width="820" height="1093" loading="lazy" style="object-position:30% 60%"><figcaption><b>Volunteer farewell</b><span>AIUB Volunteer Unit, Office of Student Affairs</span></figcaption></figure>
-<figure class="ph p"><img src="thesis-defence.jpg" alt="BSc thesis team holding their bound theses at AIUB" width="820" height="1093" loading="lazy" style="object-position:50% 50%"><figcaption><b>BSc thesis defence</b><span>AIUB, with my thesis team</span></figcaption></figure>
-<figure class="ph l"><img src="wie-team.jpg" alt="Sadia Afrin with the SPAVe 6.0 organising team" width="1300" height="866" loading="lazy" style="object-position:50% 50%"><figcaption><b>The organising team</b><span>SPAVe 6.0</span></figcaption></figure>
-<figure class="ph l"><img src="ieee-members.jpg" alt="Sadia Afrin with IEEE AIUB Student Branch members" width="1300" height="866" loading="lazy" style="object-position:50% 30%"><figcaption><b>With IEEE members</b><span>New Members Orientation</span></figcaption></figure>
-</div>
-<div class="gnav"><span class="gcount" id="gcount">9 moments</span><button class="gbtn" id="gprev" type="button" aria-label="Previous photo">←</button><button class="gbtn" id="gnext" type="button" aria-label="Next photo">→</button></div>
-</div>
-</div>
-</section>
-
-<section id="honours" style="padding-top:0">
-<div class="wrap">
-<div class="lbl rv"><h2><span>/</span>Honours</h2></div>
-<div class="medals rv">
-<figure class="medal"><div class="mimg"><img src="medal-gold.jpg" alt="Gold Summa Cum Laude medal on an AIUB ribbon" width="800" height="1000" loading="lazy"></div><figcaption><span class="tier"><i class="gold"></i>Gold medal · 2025</span><h3>Summa Cum Laude</h3><p>MSc in Intelligent Systems, AIUB, with Dean's List Honour</p></figcaption></figure>
-<figure class="medal"><div class="mimg"><img src="medal-silver.jpg" alt="Silver Magna Cum Laude medal on an AIUB ribbon" width="800" height="1000" loading="lazy"></div><figcaption><span class="tier"><i class="silver"></i>Silver medal · 2023</span><h3>Magna Cum Laude</h3><p>BSc in Computer Science and Engineering, AIUB, with Dean's List Honour</p></figcaption></figure>
-<div class="more">
-<p class="k">Also recognised</p>
-<ul class="hon">
-<li>Academic Research Grant, King Saud University<span>2025</span></li>
-<li>Eighth Place, Climate Change and Sustainability Competition, IEEE Bangladesh Section<span>2023</span></li>
-<li>Dean's List Honours and Academic Merit Scholarship, AIUB<span>BSc, MSc</span></li>
-</ul>
-</div>
-</div>
-</div>
-</section>
-
 <section id="experience" style="padding-top:0">
 <div class="wrap">
 <div class="lbl rv"><h2><span>/</span>Experience</h2></div>
@@ -396,11 +384,18 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <div class="blk rv">
 <p class="k">Education</p>
 <ol class="tl">
-<li><span class="when">Mar 2025</span><div><h3>MSc in Computer Science, Intelligent Systems</h3><p>American International University-Bangladesh. Thesis: explainable deep learning for liver cancer detection in CT</p><span class="h">CGPA 3.96 · Summa Cum Laude · Gold Medal</span></div></li>
-<li><span class="when">Dec 2023</span><div><h3>BSc in Computer Science and Engineering</h3><p>AIUB, Software Engineering major. Thesis: machine learning for food security in Bangladesh</p><span class="h">CGPA 3.82 · Magna Cum Laude · Silver Medal</span></div></li>
+<li><span class="when">Mar 2025</span><div><h3>MSc in Computer Science, Intelligent Systems</h3><p>American International University-Bangladesh. Thesis: explainable deep learning for reliable detection of liver cancer in CT imaging, supervised by Prof. Dr. Dip Nandi</p><span class="h">CGPA 3.96 · Summa Cum Laude · Gold Medal</span></div></li>
+<li><span class="when">Dec 2023</span><div><h3>BSc in Computer Science and Engineering</h3><p>AIUB, Software Engineering major. Thesis: a machine learning approach for improving food security in Bangladesh, supervised by Dr. Md. Abdullah-Al-Jubair</p><span class="h">CGPA 3.82 · Magna Cum Laude · Silver Medal</span></div></li>
 </ol>
 </div>
 </div>
+</div>
+</section>
+
+<section id="supervision" style="padding-top:0">
+<div class="wrap">
+<div class="lbl rv"><h2><span>/</span>Supervision</h2></div>
+<div class="theses rv" id="sup"></div>
 </div>
 </section>
 
@@ -415,26 +410,69 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <article class="rc"><span class="rt">Conference · Oct 2026</span><h3>ICCA 2026</h3><p>4th International Conference on Computing Advancements, AIUB</p></article>
 </div>
 </div>
-<div class="blocks">
-<div class="blk rv">
-<p class="k">Talks and representation</p>
-<ol class="tl">
-<li><span class="when">Nov 2026</span><div><h3>WUB Representative, Women Scholars' Network Workshop</h3><p>Dissemination Workshop on the Women Scholars' Network (WSN), HEAT Project, University Grants Commission of Bangladesh. Nominated by WUB as one of 40 representatives from 12 public and 28 private universities</p></div></li>
-<li><span class="when">Jan 2026</span><div><h3>Guest Speaker</h3><p>New Members Orientation 2025, IEEE AIUB Student Branch, invited as an alumna</p></div></li>
-</ol>
-<p class="k" style="margin-top:32px">Memberships</p>
-<div class="mem"><span>IEEE Member since 2021, now Full Member</span><span>IEEE Computer Society</span><span>IEEE Women in Engineering</span></div>
+<div class="evs rv">
+<p class="k">Events</p>
+<div class="tickets">
+<article class="tk dark"><div class="stub"><span>No. 01</span><b>2026</b></div><div class="tmain"><span class="rt">WUB Representative</span><h3>Women Scholars' Network Workshop</h3><p>HEAT Project, University Grants Commission of Bangladesh · Nov 2026</p></div></article>
+<article class="tk"><div class="stub"><span>No. 02</span><b>2026</b></div><div class="tmain"><span class="rt">Guest Speaker</span><h3>New Members Orientation 2025</h3><p>IEEE AIUB Student Branch, invited as an alumna · Jan 2026</p></div></article>
+<article class="tk"><div class="stub"><span>No. 03</span><b>2023</b></div><div class="tmain"><span class="rt">IEEE WIE Day Ambassador</span><h3>IEEE WIE Day 2023</h3><p>Recognised by the 2023 IEEE WIE Day Chair · Jun 2023</p></div></article>
+<article class="tk"><div class="stub"><span>No. 04</span><b>2023</b></div><div class="tmain"><span class="rt">Section Ambassador</span><h3>IEEEXtreme 17.0</h3><p>IEEE's 24-hour global programming competition · 2023</p></div></article>
+<article class="tk"><div class="stub"><span>No. 05</span><b>2023</b></div><div class="tmain"><span class="rt">Creative Designer and Event Coordinator</span><h3>IEEE SPAVe 5.0 and 6.0</h3><p>IEEE AIUB Student Branch, event and registration coordination</p></div></article>
+<article class="tk"><div class="stub"><span>No. 06</span><b>2023</b></div><div class="tmain"><span class="rt">Volunteer, Certificate of Appreciation</span><h3>ICREST 2023</h3><p>3rd International Conference on Robotics, Electrical and Signal Processing Techniques, AIUB · Jan 2023</p></div></article>
 </div>
+</div>
+<div class="blocks">
 <div class="blk rv">
 <p class="k">Leadership and volunteering</p>
 <ol class="tl">
 <li><span class="when">2022 to 2023</span><div><h3>Chairperson, IEEE AIUB WIE Affinity Group</h3><p>IEEE AIUB Student Branch</p></div></li>
-<li><span class="when">2022 to 2023</span><div><h3>Creative Designer and Event Coordinator</h3><p>IEEE SPAVe 5.0 and 6.0, event and registration coordination</p></div></li>
-<li><span class="when">2023</span><div><h3>Section Ambassador, IEEEXtreme 17.0</h3><p>Also WIE Day Ambassador</p></div></li>
-<li><span class="when">2021 to 2023</span><div><h3>Volunteer</h3><p>IEEE AIUB Student Branch, IEEE Computer Society Bangladesh Chapter, ICREST 2023 and the AIUB Volunteer Unit</p></div></li>
+<li><span class="when">2021 to 2023</span><div><h3>Volunteer</h3><p>IEEE AIUB Student Branch, IEEE Computer Society Bangladesh Chapter and the AIUB Volunteer Unit</p></div></li>
 </ol>
-
 </div>
+<div class="blk rv">
+<p class="k">Memberships</p>
+<div class="mem"><span>IEEE Member since 2021, now Full Member</span><span>IEEE Computer Society</span><span>IEEE Women in Engineering</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="honours" style="padding-top:0">
+<div class="wrap">
+<div class="lbl rv"><h2><span>/</span>Honours</h2></div>
+<div class="medals rv">
+<figure class="medal"><div class="mimg"><img src="medal-gold.jpg" alt="Gold Summa Cum Laude medal on an AIUB ribbon" width="800" height="1000" loading="lazy"></div><figcaption><span class="tier"><i class="gold"></i>Gold medal · 2025</span><h3>Summa Cum Laude</h3><p>MSc in Intelligent Systems, AIUB, with Dean's List Honour</p></figcaption></figure>
+<figure class="medal"><div class="mimg"><img src="medal-silver.jpg" alt="Silver Magna Cum Laude medal on an AIUB ribbon" width="800" height="1000" loading="lazy"></div><figcaption><span class="tier"><i class="silver"></i>Silver medal · 2023</span><h3>Magna Cum Laude</h3><p>BSc in Computer Science and Engineering, AIUB, with Dean's List Honour</p></figcaption></figure>
+<div class="more">
+<p class="k">Also recognised</p>
+<ul class="hon">
+<li>Academic Research Grant, King Saud University<span>2025</span></li>
+<li>Eighth Place (team of five), Interactive Competition on Climate Change and Sustainability, IEEE Bangladesh Section Award Night, BUET<span>Mar 2023</span></li>
+<li>Dean's List Honours and Academic Merit Scholarship, AIUB<span>BSc, MSc</span></li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="moments" style="padding-top:0">
+<div class="wrap">
+<div class="lbl rv"><h2><span>/</span>Moments</h2></div>
+<div class="rail rv">
+<div class="gal" id="gal" tabindex="0" aria-label="Photo moments, scroll sideways">
+<figure class="ph p"><img src="wsn-2026.jpg" alt="Sadia Afrin at the National Science and Technology Complex, Dhaka, for the Women Scholars' Network workshop" width="800" height="1015" loading="lazy" style="object-position:50% 35%"><figcaption><b>Women Scholars' Network</b><span>Representing WUB, UGC HEAT Project, Nov 2026</span></figcaption></figure>
+<figure class="ph l"><img src="wsn-group.jpg" alt="Women academics from 40 universities at the Women Scholars' Network dissemination workshop" width="1280" height="853" loading="lazy" style="object-position:50% 45%"><figcaption><b>WSN workshop</b><span>40 women academics from 12 public and 28 private universities</span></figcaption></figure>
+<figure class="ph p"><img src="icca-2026.jpg" alt="Sadia Afrin at the ICCA 2026 conference backdrop, AIUB" width="800" height="940" loading="lazy" style="object-position:88% 55%"><figcaption><b>ICCA 2026</b><span>Reviewer, 4th Int. Conference on Computing Advancements</span></figcaption></figure>
+<figure class="ph l"><img src="ieee-speaker.jpg" alt="Sadia Afrin speaking at the IEEE AIUB Student Branch New Members Orientation" width="1500" height="1000" loading="lazy" style="object-position:62% 40%"><figcaption><b>Guest speaker</b><span>IEEE AIUB SB New Members Orientation, as an alumna</span></figcaption></figure>
+<figure class="ph l"><img src="wie-day-2023.jpg" alt="IEEE AIUB WIE Affinity Group members on stage at WIE Day 2023" width="1300" height="867" loading="lazy" style="object-position:50% 50%"><figcaption><b>IEEE WIE Day 2023</b><span>IEEE AIUB WIE Affinity Group, Jun 2023</span></figcaption></figure>
+<figure class="ph l"><img src="wie-group.jpg" alt="Participants and organisers of SPAVe 6.0 on stage" width="1500" height="1000" loading="lazy" style="object-position:50% 50%"><figcaption><b>SPAVe 6.0</b><span>IEEE WIE, as Chairperson</span></figcaption></figure>
+<figure class="ph p"><img src="volunteer-farewell.jpg" alt="Sadia Afrin speaking at the AIUB Volunteer Unit farewell ceremony" width="820" height="1093" loading="lazy" style="object-position:30% 60%"><figcaption><b>Volunteer farewell</b><span>AIUB Volunteer Unit, Office of Student Affairs</span></figcaption></figure>
+<figure class="ph p"><img src="thesis-defence.jpg" alt="BSc thesis team holding their bound theses at AIUB" width="820" height="1093" loading="lazy" style="object-position:50% 50%"><figcaption><b>BSc thesis defence</b><span>AIUB, with my thesis team</span></figcaption></figure>
+<figure class="ph l"><img src="wie-team.jpg" alt="Sadia Afrin with the SPAVe 6.0 organising team" width="1300" height="866" loading="lazy" style="object-position:50% 50%"><figcaption><b>The organising team</b><span>SPAVe 6.0</span></figcaption></figure>
+<figure class="ph l"><img src="ieee-members.jpg" alt="Sadia Afrin with IEEE AIUB Student Branch members" width="1300" height="866" loading="lazy" style="object-position:50% 30%"><figcaption><b>With IEEE members</b><span>New Members Orientation</span></figcaption></figure>
+<figure class="ph l"><img src="icrest-2023.jpg" alt="Sadia Afrin receiving a certificate of appreciation on stage at ICREST 2023" width="1300" height="932" loading="lazy" style="object-position:40% 50%"><figcaption><b>ICREST 2023</b><span>Certificate of appreciation as a volunteer, AIUB</span></figcaption></figure>
+</div>
+<div class="gnav"><span class="gcount" id="gcount">11 moments</span><button class="gbtn" id="gprev" type="button" aria-label="Previous photo">←</button><button class="gbtn" id="gnext" type="button" aria-label="Next photo">→</button></div>
 </div>
 </div>
 </section>
@@ -445,7 +483,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin
 <div class="cgrid">
 <div class="rv">
 <p class="soft">I welcome enquiries about research collaboration, thesis supervision and invited talks.</p>
-<p class="mail" style="margin-top:14px">sadia.afrin@cse.wub.edu.bd</p>
+<p class="mail" id="em" style="margin-top:14px">sadia.afrin [at] cse.wub.edu.bd</p>
 <div class="crow"><button class="pill" id="copy" type="button">Copy email</button><a class="pill ghost" href="https://cse.wub.edu.bd/main/faculty_member_details/926" target="_blank" rel="noopener">WUB profile <span class="arr">↗</span></a></div>
 <p class="tlinks"><a href="https://scholar.google.com/citations?user=Y8HssMMAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a><span>·</span><a href="https://orcid.org/0009-0009-9444-4254" target="_blank" rel="noopener">ORCID</a><span>·</span><a href="https://www.linkedin.com/in/sadia-afrin-5b14a5214/" target="_blank" rel="noopener">LinkedIn</a><span>·</span><a href="https://github.com/afrin-sadiaa" target="_blank" rel="noopener">GitHub</a></p>
 </div>
@@ -513,8 +551,9 @@ setTimeout(()=>rv.forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.
 const hdr=document.getElementById('hdr');
 const onS=()=>hdr.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',onS,{passive:true});onS();
+const addr=['sadia.afrin','cse.wub.edu.bd'].join(String.fromCharCode(64));document.getElementById('em').textContent=addr;
 const btn=document.getElementById('copy');
-btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('sadia.afrin@cse.wub.edu.bd');btn.textContent='Copied'}catch(e){btn.textContent='Select the address to copy'}setTimeout(()=>{btn.textContent='Copy email'},2200)});
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(addr);btn.textContent='Copied'}catch(e){btn.textContent='Select the address to copy'}setTimeout(()=>{btn.textContent='Copy email'},2200)});
 }
 </script>
 </body>
